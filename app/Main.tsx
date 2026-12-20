@@ -31,9 +31,10 @@ export default function Home({ posts }) {
           At Sumo Logic I co-led an LLM copilot serving 30K users across 5K enterprise customers,
           and owned the memory, evaluation and cost layers underneath it.
         </p>
-        <p className="mt-6 text-lg">
-          <span className="font-semibold">Hire me.</span> Always up for good work, and money, of
-          course.
+        <p className="mt-6 max-w-2xl text-lg leading-8">
+          <span className="font-semibold">Hire me.</span> Always up for good work. And money, of
+          course. If you have a hard problem in AI agents or production ML, I’d like to hear about
+          it.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
           <Link href={`mailto:${siteMetadata.email}`} className="text-link">
