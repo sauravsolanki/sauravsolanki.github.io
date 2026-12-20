@@ -1,4 +1,5 @@
 import RealProblems from '@/components/RealProblems'
+import HireMe from '@/components/HireMe'
 import Image from '@/components/Image'
 import Link from '@/components/Link'
 import ProjectRow from '@/components/ProjectRow'
@@ -31,10 +32,8 @@ export default function Home({ posts }) {
           At Sumo Logic I co-led an LLM copilot serving 30K users across 5K enterprise customers,
           and owned the memory, evaluation and cost layers underneath it.
         </p>
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-          <Link href={`mailto:${siteMetadata.email}`} className="text-link">
-            Email me
-          </Link>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <HireMe />
           <Link href={siteMetadata.linkedin as string} className="text-link">
             LinkedIn
           </Link>
@@ -137,6 +136,17 @@ export default function Home({ posts }) {
         <Link href="/blog" className="text-link mt-4 inline-block">
           All posts
         </Link>
+      </section>
+
+      <section>
+        <h2 className="section-title">Hire me</h2>
+        <p className="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+          Always up for good work. And money, of course. If you have a hard problem in AI agents or
+          production ML, I’d like to hear about it.
+        </p>
+        <div className="mt-6">
+          <HireMe label="Email me" />
+        </div>
       </section>
     </div>
   )
