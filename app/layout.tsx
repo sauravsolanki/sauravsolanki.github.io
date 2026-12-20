@@ -70,19 +70,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link
         rel="apple-touch-icon"
         sizes="180x180"
-        href={`${basePath}/static/favicons/apple-touch-icon.png?v=2`}
+        href={`${basePath}/static/favicons/apple-touch-icon.png?v=3`}
       />
       <link
         rel="icon"
         type="image/png"
         sizes="32x32"
-        href={`${basePath}/static/favicons/favicon-32x32.png?v=2`}
+        href={`${basePath}/static/favicons/favicon-32x32.png?v=3`}
       />
       <link
         rel="icon"
         type="image/png"
         sizes="16x16"
-        href={`${basePath}/static/favicons/favicon-16x16.png?v=2`}
+        href={`${basePath}/static/favicons/favicon-16x16.png?v=3`}
       />
       <link rel="manifest" href={`${basePath}/static/favicons/site.webmanifest`} />
       <meta name="msapplication-TileColor" content="#2b3a9e" />
