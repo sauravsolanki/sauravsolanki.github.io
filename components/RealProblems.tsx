@@ -17,8 +17,9 @@ export default function RealProblems() {
     <section>
       <h2 className="section-title">Real problems, solved myself</h2>
       <p className="mt-4 max-w-2xl text-gray-600 dark:text-gray-300">
-        Outside work, I build for problems I run into in everyday life. One started on my
-        motorcycle, the other with a question any shopkeeper in India would recognise.
+        I’m a problem solver first. With modern AI, one person can take a problem from everyday life
+        all the way to a working product, so I keep building my own. One started on my motorcycle,
+        the other with a question any shopkeeper in India would recognise.
       </p>
       <Image
         src="/static/images/dash-bike.png"
