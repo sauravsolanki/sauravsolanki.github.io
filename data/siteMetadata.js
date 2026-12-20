@@ -12,7 +12,7 @@ const siteMetadata = {
   siteLogo: '/static/images/avatar.jpg',
   socialBanner: '/static/images/twitter-card.png',
   mastodon: 'https://mastodon.social/@mastodonuser',
-  email: 'sausol.solanki@gmail.com',
+  email: 'saurav.solanki.dev@gmail.com',
   github: 'https://github.com/sauravsolanki',
   // x: 'https://twitter.com/x',
   // twitter: 'https://twitter.com/Twitter',

@@ -42,7 +42,7 @@ npm run build
 
 ## Contact
 
-- **Email:** sausol.solanki@gmail.com
+- **Email:** saurav.solanki.dev@gmail.com
 - **LinkedIn:** [linkedin.com/in/sauravsolanki](https://www.linkedin.com/in/sauravsolanki)
 - **GitHub:** [github.com/sauravsolanki](https://github.com/sauravsolanki)
 
