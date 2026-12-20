@@ -1,50 +1,47 @@
+import RealProblems from '@/components/RealProblems'
+import Link from '@/components/Link'
+import ProjectRow from '@/components/ProjectRow'
+import openSourceData from '@/data/openSourceData'
 import projectsData from '@/data/projectsData'
-import Card from '@/components/Card'
 import { genPageMetadata } from 'app/seo'
 
-export const metadata = genPageMetadata({ title: 'Projects' })
+export const metadata = genPageMetadata({ title: 'Work' })
 
 export default function Projects() {
-  // Sort to show highlighted projects first
-  const sortedProjects = [...projectsData].sort((a, b) => {
-    if (a.highlight && !b.highlight) return -1
-    if (!a.highlight && b.highlight) return 1
-    return 0
-  })
-
   return (
-    <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pb-8 pt-6 md:space-y-5">
-          <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-            Projects
-          </h1>
-          <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
-            Production ML systems, research projects, and open-source contributions showcasing
-            expertise in NLP, Computer Vision, MLOps, and Edge AI.
-          </p>
+    <div className="space-y-24 pb-8 pt-10">
+      <section>
+        <h1 className="page-title">Work</h1>
+        <p className="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+          What I built, what changed because of it, and why it was worth doing.
+        </p>
+        <div className="mt-12">
+          {projectsData.map((project) => (
+            <ProjectRow key={project.title} project={project} />
+          ))}
         </div>
-        <div className="container py-12">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {sortedProjects.map((d, index) => (
-              <div
-                key={d.title}
-                className="animate-fadeInUp"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <Card
-                  title={d.title}
-                  description={d.description}
-                  imgSrc={d.imgSrc}
-                  href={d.href}
-                  tags={d.tags}
-                  highlight={d.highlight}
-                />
+      </section>
+
+      <RealProblems />
+
+      <section>
+        <h2 className="section-title">On GitHub</h2>
+        <ul className="mt-8">
+          {openSourceData.map(({ name, description, href }) => (
+            <li
+              key={name}
+              className="grid gap-x-10 gap-y-1 border-t border-gray-200 py-4 dark:border-gray-800 sm:grid-cols-[14rem_1fr]"
+            >
+              <div>
+                <Link href={href} className="text-link">
+                  {name}
+                </Link>
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </>
+              <p className="text-gray-600 dark:text-gray-300">{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   )
 }

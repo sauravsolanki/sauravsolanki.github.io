@@ -1,145 +1,143 @@
+import RealProblems from '@/components/RealProblems'
+import Image from '@/components/Image'
 import Link from '@/components/Link'
-import Tag from '@/components/Tag'
+import ProjectRow from '@/components/ProjectRow'
+import experienceData from '@/data/experienceData'
+import focusData from '@/data/focusData'
+import leadershipData from '@/data/leadershipData'
+import projectsData from '@/data/projectsData'
 import siteMetadata from '@/data/siteMetadata'
 import { formatDate } from 'pliny/utils/formatDate'
-import NewsletterForm from 'pliny/ui/NewsletterForm'
 
-const MAX_DISPLAY = 5
-
-const expertise = [
-  { name: 'NLP & LLMs', desc: 'Intent Detection, Transformers, GPT Fine-tuning' },
-  { name: 'MLOps', desc: 'SageMaker, MLFlow, Kubernetes, CI/CD' },
-  { name: 'Computer Vision', desc: 'YOLOv8, SAM, Object Detection' },
-  { name: 'Edge AI', desc: 'TensorRT, Quantization, Model Optimization' },
-]
+const MAX_POSTS = 3
 
 export default function Home({ posts }) {
   return (
-    <>
-      {/* Hero Section */}
-      <div className="mb-12 space-y-6 pb-8 pt-6">
-        <h1 className="animate-fadeInUp text-4xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-gray-100 sm:text-5xl md:text-6xl">
-          Senior ML Engineer
+    <div className="space-y-24 pb-8 sm:space-y-28">
+      <section className="pt-10 sm:pt-16">
+        <Image
+          src={siteMetadata.siteLogo}
+          alt="Saurav Solanki"
+          width={112}
+          height={112}
+          priority
+          className="h-28 w-28 rounded-full"
+        />
+        <h1 className="mt-8 text-balance text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">
+          I lead AI agents from design to production.
         </h1>
-        <p
-          className="animate-fadeInUp text-xl leading-8 text-gray-600 dark:text-gray-300"
-          style={{ animationDelay: '100ms' }}
-        >
-          Building <span className="font-semibold text-primary-500">production ML systems</span> at
-          scale. 5+ years delivering NLP, Computer Vision, and MLOps solutions.
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-300">
+          I’m Saurav, a machine learning engineer in Bangalore with 6+ years in product companies.
+          At Sumo Logic I co-led an LLM copilot serving 30K users across 5K enterprise customers,
+          and owned the memory, evaluation and cost layers underneath it.
         </p>
-        <div
-          className="animate-fadeInUp flex flex-wrap gap-3 pt-4"
-          style={{ animationDelay: '200ms' }}
-        >
-          <Link
-            href="/projects"
-            className="rounded-lg bg-primary-500 px-6 py-3 font-medium text-white transition-all hover:bg-primary-600 hover:shadow-lg"
-          >
-            View Projects
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+          <Link href={`mailto:${siteMetadata.email}`} className="text-link">
+            Email me
           </Link>
-          <Link
-            href="/about"
-            className="rounded-lg border-2 border-primary-500 px-6 py-3 font-medium text-primary-500 transition-all hover:bg-primary-500 hover:text-white"
-          >
-            About Me
+          <Link href={siteMetadata.linkedin as string} className="text-link">
+            LinkedIn
+          </Link>
+          <Link href={siteMetadata.github as string} className="text-link">
+            GitHub
           </Link>
         </div>
-      </div>
+      </section>
 
-      {/* Expertise Grid */}
-      <div className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {expertise.map((item, index) => (
-          <div
-            key={item.name}
-            className="animate-fadeInUp group rounded-lg border border-gray-200 p-4 transition-all duration-300 hover:border-primary-500 hover:shadow-md dark:border-gray-700 dark:hover:border-primary-400"
-            style={{ animationDelay: `${300 + index * 100}ms` }}
-          >
-            <h3 className="font-semibold text-gray-900 transition-colors group-hover:text-primary-500 dark:text-gray-100">
-              {item.name}
-            </h3>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{item.desc}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pb-8 pt-6 md:space-y-5">
-          <h2 className="text-3xl font-bold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10">
-            Latest Posts
-          </h2>
-          <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
-            Deep dives into ML systems, architecture decisions, and lessons learned.
-          </p>
+      <section>
+        <h2 className="section-title">Selected work</h2>
+        <div className="mt-8">
+          {projectsData
+            .filter((project) => project.featured)
+            .map((project) => (
+              <ProjectRow key={project.title} project={project} />
+            ))}
         </div>
-        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-          {!posts.length && 'No posts found.'}
-          {posts.slice(0, MAX_DISPLAY).map((post) => {
-            const { slug, date, title, summary, tags } = post
-            return (
-              <li key={slug} className="py-12">
-                <article>
-                  <div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                    <dl>
-                      <dt className="sr-only">Published on</dt>
-                      <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
-                        <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
-                      </dd>
-                    </dl>
-                    <div className="space-y-5 xl:col-span-3">
-                      <div className="space-y-6">
-                        <div>
-                          <h2 className="text-2xl font-bold leading-8 tracking-tight">
-                            <Link
-                              href={`/blog/${slug}`}
-                              className="text-gray-900 dark:text-gray-100"
-                            >
-                              {title}
-                            </Link>
-                          </h2>
-                          <div className="flex flex-wrap">
-                            {tags.map((tag) => (
-                              <Tag key={tag} text={tag} />
-                            ))}
-                          </div>
-                        </div>
-                        <div className="prose max-w-none text-gray-500 dark:text-gray-400">
-                          {summary}
-                        </div>
-                      </div>
-                      <div className="text-base font-medium leading-6">
-                        <Link
-                          href={`/blog/${slug}`}
-                          className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                          aria-label={`Read more: "${title}"`}
-                        >
-                          Read more &rarr;
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </li>
-            )
-          })}
+        <Link href="/projects" className="text-link">
+          See all work
+        </Link>
+      </section>
+
+      <RealProblems />
+
+      <section>
+        <h2 className="section-title">How I lead</h2>
+        <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+          {leadershipData.map(({ title, description }) => (
+            <div key={title}>
+              <h3 className="font-semibold">{title}</h3>
+              <p className="mt-2 text-gray-600 dark:text-gray-300">{description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="section-title">Experience</h2>
+        <ul className="mt-8">
+          {experienceData.map(({ company, role, period }) => (
+            <li
+              key={company}
+              className="flex flex-col justify-between gap-x-8 gap-y-1 border-t border-gray-200 py-4 dark:border-gray-800 sm:flex-row sm:items-baseline"
+            >
+              <div>
+                <p className="font-medium">{company}</p>
+                <p className="text-gray-600 dark:text-gray-300">{role}</p>
+              </div>
+              <p className="shrink-0 text-sm text-gray-500 dark:text-gray-400">{period}</p>
+            </li>
+          ))}
         </ul>
-      </div>
-      {posts.length > MAX_DISPLAY && (
-        <div className="flex justify-end text-base font-medium leading-6">
-          <Link
-            href="/blog"
-            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-            aria-label="All posts"
-          >
-            All Posts &rarr;
-          </Link>
+        <Link href="/about" className="text-link mt-4 inline-block">
+          More about me
+        </Link>
+      </section>
+
+      <section>
+        <h2 className="section-title">What I work on, and why</h2>
+        <p className="mt-4 max-w-2xl text-gray-600 dark:text-gray-300">
+          I look for problems where the impact is measurable, the economics work, and someone’s life
+          gets better.
+        </p>
+        <div className="mt-10 space-y-10">
+          {focusData.map(({ title, what, why, link }) => (
+            <div key={title} className="grid gap-x-10 gap-y-2 sm:grid-cols-[10rem_1fr]">
+              <h3 className="font-semibold leading-6">{title}</h3>
+              <div>
+                <p className="text-gray-600 dark:text-gray-300">{what}</p>
+                <p className="mt-3 font-medium">{why}</p>
+                {link && (
+                  <Link href={link.href} className="text-link mt-3 inline-block">
+                    {link.label}
+                  </Link>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
-      )}
-      {siteMetadata.newsletter?.provider && (
-        <div className="flex items-center justify-center pt-4">
-          <NewsletterForm />
-        </div>
-      )}
-    </>
+      </section>
+
+      <section>
+        <h2 className="section-title">Writing</h2>
+        <ul className="mt-8">
+          {posts.slice(0, MAX_POSTS).map(({ slug, date, title }) => (
+            <li key={slug} className="border-t border-gray-200 dark:border-gray-800">
+              <Link
+                href={`/blog/${slug}`}
+                className="flex flex-col justify-between gap-x-8 gap-y-1 py-4 hover:text-primary-500 sm:flex-row sm:items-baseline"
+              >
+                <span className="font-medium">{title}</span>
+                <time dateTime={date} className="shrink-0 text-sm text-gray-500 dark:text-gray-400">
+                  {formatDate(date, siteMetadata.locale)}
+                </time>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/blog" className="text-link mt-4 inline-block">
+          All posts
+        </Link>
+      </section>
+    </div>
   )
 }

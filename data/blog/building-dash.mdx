@@ -1,0 +1,90 @@
+---
+title: 'I wanted a map on my motorcycle, so I built one'
+date: '2026-12-20'
+tags: ['android', 'ios', 'kotlin', 'swift', 'side-project']
+draft: false
+summary: Dash puts offline maps and turn-by-turn navigation on the round screen of my Royal Enfield Guerrilla 450. I test it on my own bike, and what goes wrong on a ride decides what I build next.
+images: ['/static/images/dash-bike.png']
+authors: ['default']
+---
+
+I ride a Royal Enfield Guerrilla 450. It has a round screen on the handlebar, and I wanted that screen to do a few simple things:
+
+- Show the map while my phone stays locked and put away.
+- Keep working when the mobile signal goes.
+- Tell me when to take a break, and when fuel is getting low.
+- Remember where I parked.
+
+So I built Dash, first for Android and then for iPhone. I test it myself, on my own bike. Some of its most useful features exist because something annoyed me on a ride.
+
+<Image
+  src="/static/images/dash-bike.png"
+  alt="Six views of the round screen: a route map, a turn banner, a trip stop, a break reminder, a fuel warning and a friend riding behind"
+  width={1674}
+  height={672}
+/>
+
+## What I felt on the bike, and what I added
+
+### I missed a turn, and it didn't help me
+
+On an early ride, navigation worked with the phone locked the whole way. Then I left the route, and rerouting failed. New routes could also begin with a U-turn, because the app never said which way I was heading.
+
+**What I added:** new routes now follow the direction I'm riding, and a failed request is tried again. I can also ask for a new route from the handlebar by pushing the joystick right twice, without touching the phone.
+
+### The arrow wandered off the road
+
+Near flyovers, my position was less precise than in Google Maps, and the arrow could sit beside the road I was on.
+
+**What I added:** a road lock. While I follow a route, the arrow stays on the road. It lets go when I'm more than 35 metres away, and the decision to reroute still uses the raw position, so a tidy picture never hides a wrong turn.
+
+### The same turn showed twice, once the wrong way round
+
+My map showed the next turn, and so did the bike's own icon, with left and right swapped. That is the last thing you want at a junction.
+
+**What I added:** the turn now shows once, on the map. I corrected the bike's icon too, and it's there as an option.
+
+### The connection dropped in the middle of a ride
+
+A few minutes in, the bike and the phone lost each other, and the map was gone.
+
+**What I added:** Dash now tries to reconnect by itself for three minutes and puts the map and route back where they were. It also points to the phone settings most likely to blame.
+
+### Small things a rider wants
+
+- **Starts with the ignition.** The map comes up without opening the app.
+- **Remembers where I parked,** saved when the bike switches off.
+- **Emergency card,** with my blood group, medical notes and two people to call.
+- **Live link for family,** so they can see where I am without installing anything.
+- **Chain and service reminders,** counted from the distance I ride.
+
+## How it works
+
+The phone joins the bike's Wi-Fi and sends it video. Each frame is a 526×300 picture, four times a second. The phone works out the position, the route and the next turn, draws the whole screen, and streams it. The glass is a circle, so anything in the corners is lost, and the layout has to keep what matters inside it.
+
+I didn't start from nothing. The code that talks to the bike is adapted from Open Dash, an open source project that in turn credits better-dash for working out the protocol. I restructured it so that it can be tested without a bike.
+
+## Decisions that mattered
+
+**Test without the motorcycle.** The bike link, the map maths and the navigation are separate modules with no Android in them. The Android project has 318 tests, and they also draw every dash frame to an image, so I can review a visual change without going outside.
+
+**Plan for no signal.** The map along a route is saved to the phone before the ride. If I leave the route with no signal, the app looks for a way back using the roads in that saved map. On real Bengaluru map data, it found one from 63 of 66 places near the route. It obeys one-way roads but knows nothing about turn restrictions.
+
+<Image
+  src="/static/images/dash-phone.png"
+  alt="Four phone screens: connecting to the bike, a planned route saved offline, a ride in progress and a multi-stop trip"
+  width={1724}
+  height={782}
+/>
+
+## Where it stands
+
+| | Status |
+| --- | --- |
+| Android: connecting, locked-phone navigation, offline map, starting with the ignition | Working on my bike |
+| Android: rerouting and reconnecting fixes, way back with no signal, trips, fuel and break reminders, live link for family | Built, next to be proven on a ride |
+| iPhone: map, navigation, offline maps, ride history, reminders | Running against a simulated dash, not yet on a bike |
+
+Next is more riding: missing turns on purpose, switching mobile data off, and finding out whether an iPhone can keep the picture going while it is locked.
+
+_Dash is an independent, unofficial project. It is not affiliated with or endorsed by Royal Enfield or Eicher Motors. Map data © OpenStreetMap contributors._

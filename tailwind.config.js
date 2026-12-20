@@ -1,6 +1,5 @@
 // @ts-check
 const { fontFamily } = require('tailwindcss/defaultTheme')
-const colors = require('tailwindcss/colors')
 
 /** @type {import("tailwindcss/types").Config } */
 module.exports = {
@@ -22,11 +21,28 @@ module.exports = {
         14: '3.5rem',
       },
       fontFamily: {
-        sans: ['var(--font-space-grotesk)', ...fontFamily.sans],
+        sans: ['var(--font-instrument-sans)', ...fontFamily.sans],
       },
       colors: {
-        primary: colors.pink,
-        gray: colors.gray,
+        // Values live in css/tailwind.css so the accent can differ between light and dark
+        primary: {
+          400: 'rgb(var(--primary) / <alpha-value>)',
+          500: 'rgb(var(--primary) / <alpha-value>)',
+          600: 'rgb(var(--primary-strong) / <alpha-value>)',
+        },
+        gray: {
+          50: '#f7f7fb',
+          100: '#eeeff6',
+          200: '#dfe1ec',
+          300: '#c3c6d8',
+          400: '#9a9eb8',
+          500: '#666a87',
+          600: '#4b4f6a',
+          700: '#3a3d57',
+          800: '#232641',
+          900: '#161933',
+          950: '#0d0f22',
+        },
       },
       zIndex: {
         60: '60',
@@ -37,11 +53,11 @@ module.exports = {
         DEFAULT: {
           css: {
             a: {
-              color: theme('colors.primary.500'),
+              color: 'rgb(var(--primary))',
               '&:hover': {
-                color: `${theme('colors.primary.600')}`,
+                color: 'rgb(var(--primary-strong))',
               },
-              code: { color: theme('colors.primary.400') },
+              code: { color: 'rgb(var(--primary))' },
             },
             'h1,h2': {
               fontWeight: '700',
@@ -51,19 +67,12 @@ module.exports = {
               fontWeight: '600',
             },
             code: {
-              color: theme('colors.indigo.500'),
+              color: 'rgb(var(--primary))',
             },
           },
         },
         invert: {
           css: {
-            a: {
-              color: theme('colors.primary.500'),
-              '&:hover': {
-                color: `${theme('colors.primary.400')}`,
-              },
-              code: { color: theme('colors.primary.400') },
-            },
             'h1,h2,h3,h4,h5,h6': {
               color: theme('colors.gray.100'),
             },

@@ -1,10 +1,8 @@
 const headerNavLinks = [
   { href: '/', title: 'Home' },
-  { href: '/blog', title: 'Blog' },
-  // { href: '/tags', title: 'Tags' },
-  { href: '/projects', title: 'Projects' },
+  { href: '/projects', title: 'Work' },
+  { href: '/blog', title: 'Writing' },
   { href: '/about', title: 'About' },
-  // { href: '/books', title: 'Books' },
 ]
 
 export default headerNavLinks

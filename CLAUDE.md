@@ -1,7 +1,7 @@
 # Project Context
 
 ## Overview
-Personal portfolio website for Saurav Solanki, Senior ML Engineer. Built with Next.js and the Tailwind Nextjs Starter Blog template.
+Personal portfolio website for Saurav Solanki, Machine Learning Engineer. Built with Next.js and the Tailwind Nextjs Starter Blog template.
 
 ## Tech Stack
 - **Framework**: Next.js 14 (App Router)
@@ -14,7 +14,8 @@ Personal portfolio website for Saurav Solanki, Senior ML Engineer. Built with Ne
 - `components/` - React components
 - `data/blog/` - Blog posts in MDX format
 - `data/authors/` - Author information (default.mdx is the main author)
-- `data/projectsData.ts` - Portfolio projects configuration
+- `data/projectsData.ts` - Work shown on the home page (`featured`) and `/projects`
+- `data/focusData.ts`, `leadershipData.ts`, `experienceData.ts`, `openSourceData.ts` - Other home and work page content
 - `data/siteMetadata.js` - Site configuration and metadata
 - `public/static/images/` - Static images and assets
 

@@ -1,17 +1,18 @@
 /** @type {import("pliny/config").PlinyConfig } */
 const siteMetadata = {
-  title: 'Saurav Solanki | Senior ML Engineer',
+  title: 'Saurav Solanki | Machine Learning Engineer',
   author: 'Saurav Solanki',
   headerTitle: 'Saurav Solanki',
-  description: 'Senior ML Engineer with 5+ years experience in NLP, MLOps, Computer Vision, and Edge AI. Building production ML systems at SumoLogic.',
+  description:
+    'Machine learning engineer leading AI agents from design to production: memory, evaluation and token efficiency. Interested in AI for social change.',
   language: 'en-us',
-  theme: 'dark', // system, dark or light
+  theme: 'system', // system, dark or light
   siteUrl: 'https://sauravsolanki.github.io',
-  siteRepo: 'https://github.com/sauravsolanki.github.io',
+  siteRepo: 'https://github.com/sauravsolanki/sauravsolanki.github.io',
   siteLogo: '/static/images/avatar.jpg',
   socialBanner: '/static/images/twitter-card.png',
   mastodon: 'https://mastodon.social/@mastodonuser',
-  email: 'saurav.solanki.cse@gmail.com',
+  email: 'sausol.solanki@gmail.com',
   github: 'https://github.com/sauravsolanki',
   // x: 'https://twitter.com/x',
   // twitter: 'https://twitter.com/Twitter',
