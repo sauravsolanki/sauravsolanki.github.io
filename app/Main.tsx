@@ -10,7 +10,6 @@ import siteMetadata from '@/data/siteMetadata'
 import { formatDate } from 'pliny/utils/formatDate'
 
 const MAX_POSTS = 3
-const hireMeHref = `mailto:${siteMetadata.email}?subject=${encodeURIComponent('Let’s work together')}`
 
 export default function Home({ posts }) {
   return (
@@ -33,12 +32,13 @@ export default function Home({ posts }) {
           and owned the memory, evaluation and cost layers underneath it.
         </p>
         <p className="mt-6 text-lg">
-          <Link href={hireMeHref} className="text-link">
-            Hire me
-          </Link>
-          . Always up for good work, and money, of course.
+          <span className="font-semibold">Hire me.</span> Always up for good work, and money, of
+          course.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          <Link href={`mailto:${siteMetadata.email}`} className="text-link">
+            {siteMetadata.email}
+          </Link>
           <Link href={siteMetadata.linkedin as string} className="text-link">
             LinkedIn
           </Link>
@@ -141,17 +141,6 @@ export default function Home({ posts }) {
         <Link href="/blog" className="text-link mt-4 inline-block">
           All posts
         </Link>
-      </section>
-
-      <section>
-        <h2 className="section-title">Hire me</h2>
-        <p className="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-          Got a hard problem in AI agents or production ML?{' '}
-          <Link href={hireMeHref} className="text-link">
-            Email me
-          </Link>
-          .
-        </p>
       </section>
     </div>
   )
